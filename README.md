@@ -13,13 +13,12 @@ Done so far:
 - GPT-image prompts v1 and v2 written for hero screens of all three concepts; generation v1 evaluated (85–95% concept match);
 - project rules, requirements, architecture plan and design status documented (see below).
 
-The project is a Git repository (branch `main`) with a remote on GitHub: `origin` = https://github.com/Taifeng13/vera-site.git (owner instruction of 2026-12-22; `main` is pushed after every commit). Commits are made only with the owner's explicit consent; see `AGENTS.md`, section 7.
+The project is a Git repository (branch `main`) with a remote on GitHub: `origin` = https://github.com/Taifeng13/vera-site.git (owner instruction of 2026-12-22; `main` is pushed after every commit). Per the standing owner instruction of 2026-12-22, the agent commits and pushes autonomously; critical operations (deploying to production, destructive Git operations, changing confirmed requirements) still require the owner's decision — see `AGENTS.md`, section 7.
 
 Waiting for the owner:
 
 - choice of the visual concept (needed before any UI work; see `docs/DESIGN.md`);
-- answers to open questions in `docs/REQUIREMENTS.md`, "Open questions";
-- consent and Git author identity for the first commit (see `AGENTS.md`, section 7).
+- answers to open questions in `docs/REQUIREMENTS.md`, "Open questions".
 
 ## Commands
 

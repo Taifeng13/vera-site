@@ -178,16 +178,15 @@ Having test files is not the same as tests passing. If a required check was not 
 
 The repository has a remote on GitHub: `origin` = https://github.com/Taifeng13/vera-site.git (owner instruction of 2026-12-22). After each commit on `main`, push it to origin (`git push`). Do not add other remotes or push anywhere else without a separate instruction from the owner.
 
-### Commits only with explicit consent
+### Standing owner instruction (2026-12-22): commit autonomously
 
-Never commit automatically. After each significant, logically complete change:
+The owner has authorized **autonomous commits**: do not ask for consent before each commit. After each significant, logically complete change:
 
 1. run the applicable checks;
 2. update the related Markdown documents (section 8);
 3. review the set and content of changes (`git status`, `git diff`);
-4. report briefly in Russian what changed and how it was checked;
-5. ask the owner whether to commit, listing what the commit will contain;
-6. commit only after explicit consent.
+4. commit on `main` and push to origin;
+5. report briefly in Russian: the short hash, the message, what changed and how it was checked, and whether uncommitted changes remain.
 
 "Significant" means:
 
@@ -197,26 +196,29 @@ Never commit automatically. After each significant, logically complete change:
 - a change of architecture, configuration or dependencies;
 - a substantive documentation update.
 
-Do not ask after every file edit or intermediate step. Group related edits into one coherent change and ask once it is finished and checked.
+Do not create commits for every file edit or intermediate step; group related edits into one coherent commit.
 
-### Consent and commit contents
+Commit messages are in Russian. Code changes and the matching documentation updates of one task go into the same commit.
 
-- If the owner declines, does not answer, or moves on to another task, do not commit. Keep the changes in the working tree. **Silence is not consent.**
-- If changes from several tasks have accumulated, state the proposed commit contents explicitly. Never silently include previously postponed or unrelated changes. Propose separate commits when appropriate.
-- Code changes and the matching documentation updates of one task go into the same commit.
-- Consent covers only the proposed contents. If the contents change significantly afterwards, ask again.
-- Commit messages are in Russian unless the owner says otherwise.
+### What still requires the owner's explicit decision
+
+Ask the owner first (these are the critical cases):
+
+- destructive operations: `reset --hard`, force push, `clean -f`, branch deletion, rewriting history;
+- publishing/deploying to the production domain senkpsy.ru;
+- changing confirmed requirements, scope or agreed content;
+- adding remotes, collaborators, or changing repository visibility;
+- anything involving secrets or personal data handling changes.
 
 ### Settings and safety
 
-- Never invent Git settings and never change global Git configuration. Use repository-local settings only, with values given by the owner. The author name and email are not configured yet; ask the owner before the first commit.
-- Do not rewrite history, revert others' changes or run destructive operations without a direct instruction. Destructive operations include `reset --hard`, force push, `clean -f` and branch deletion.
+- Never invent Git settings and never change global Git configuration. Use repository-local settings only, with values given by the owner. The author is configured repository-locally (Леонид Егоров, taifeng13@gmail.com, set 2026-12-22).
 - Keep `.gitignore` current as the project grows. Ignore secrets, local environment files, dependencies, build output and temporary files. Never ignore lock files or safe configuration examples without real secrets.
 - Do not add the working title «Сайт Веры» or any Cyrillic to file names, code identifiers or commit machinery; it is a display name only.
 
 ### Report after a commit
 
-After committing, report the short hash, the message, whether uncommitted changes remain, and whether the push to the remote succeeded (once a remote exists).
+After committing, report the short hash, the message, whether uncommitted changes remain, and whether the push to origin succeeded.
 
 ## 8. Keeping documentation current (mandatory)
 
