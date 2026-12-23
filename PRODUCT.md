@@ -27,7 +27,7 @@ A personal practice, not a clinic or a platform: one identifiable specialist wit
 
 ## Capabilities and Constraints
 
-- Version 1 (redesign): the existing pages redesigned 1:1 — home, individual therapy, group therapy, coaching, masterclasses, online events, trainings, individual development, how I work, mind lab, contacts, application form, reviews; responsive layout, WCAG AA, fast static hosting.
+- Version 1 (redesign): the existing pages redesigned 1:1 — home, individual therapy, group therapy, coaching, masterclasses, online events, trainings, individual development, how I work, contacts, application form, reviews; «Лаборатория мыслей» is removed from v1 and reserved as a future section (its URL redirects to home until then); responsive layout, WCAG AA, fast static hosting.
 - Out of scope for v1: new sections or services, blog/CMS, online payment, client accounts, video content; a redesign must not change the meaning of any existing text without the owner's approval.
 - Content rules: Russian only; do not invent facts, prices, diplomas, reviews or promises; do not add medical claims or guarantees of therapy results.
 - Hard requirements: static hosting with no server code; WCAG AA; usable from 360 px; keyboard accessible; core actions (read, navigate, contact) work without JavaScript.

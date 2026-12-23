@@ -40,8 +40,8 @@ Redesign of the existing site "as is": same pages, same texts, new visual concep
   - `individual-therapy.html`, `group-therapy.html`, `coaching.html` — psychotherapy formats;
   - `masterclasses.html`, `events.html`, `trainings.html`, `individual-development.html` — events;
   - `how-i-work.html` — methods in detail (psychodrama, sociodrama, EMDR, CBT elements; formats; playback);
-  - `mind-lab.html` — «Лаборатория мыслей»;
   - `contacts.html`, `form.html` («Оставить заявку»), `rewe.html` (reviews).
+- **Reserved, not in v1**: `mind-lab.html` («Лаборатория мыслей») — removed from the redesign and from navigation by the owner's instruction (2026-12-23). The URL stays reserved for a future section (planned: articles/blog inside «Лаборатория мыслей»). Until that section is built, requests to `mind-lab.html` redirect to the home page so old links do not break.
 - Responsive layout from 360 px to wide desktop.
 - WCAG AA accessibility.
 - The «Записаться» application form and Telegram contact links preserved.
@@ -83,7 +83,7 @@ None confirmed. A blog inside «Лаборатория мыслей» is plausib
 
 ## Open questions
 
-1. **Visual concept**: which of the three proposed concepts is chosen? (Recommendation: concept 1 «Тёплая мастерская» — see `docs/DESIGN.md`.) Blocks all UI work.
+1. ~~Visual concept~~ — resolved 2026-12-23: **concept 3 «Живая лаборатория» approved by the owner** (see `docs/DESIGN.md`).
 2. **Hosting and deployment**: where is senkpsy.ru hosted, and who has deployment access? Needed before launch; does not block development.
 3. **Application form**: how does the current `form.html` submit (service, email, Telegram)? Must be reproduced or replaced with an explicit owner decision.
 4. **Reviews page**: are the current reviews up to date and approved for republication?

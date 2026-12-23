@@ -4,21 +4,21 @@ Website for Vera Senkevich, a psychologist, coach, business trainer and facilita
 
 ## Current stage
 
-**Project setup (2026-12-22).** The repository is created with governance and planning documents only; no code yet.
+**Development, stage 1 in progress (2026-12-23).** Concept 3 «Живая лаборатория» approved and specified in `docs/DESIGN.md`; site implementation started.
 
 Done so far:
 
-- studied the current site (11 pages, structure, copy, palette);
-- three visual concepts proposed («Тёплая мастерская», «Тихая опора», «Живая лаборатория») with a comparison table and a recommendation (concept 1);
-- GPT-image prompts v1 and v2 written for hero screens of all three concepts; generation v1 evaluated (85–95% concept match);
-- project rules, requirements, architecture plan and design status documented (see below).
+- studied the current site (structure, copy, palette);
+- three visual concepts proposed; **concept 3 «Живая лаборатория» approved by the owner on 2026-12-23**;
+- GPT-image hero prompts v1/v2 for all three concepts; generation v1 evaluated (85–95% concept match);
+- project rules, requirements, architecture plan documented;
+- «Лаборатория мыслей» removed from the redesign by the owner (2026-12-23); its URL is reserved for a future section and redirects to home until then.
 
 The project is a Git repository (branch `main`) with a remote on GitHub: `origin` = https://github.com/Taifeng13/vera-site.git (owner instruction of 2026-12-22; `main` is pushed after every commit). Per the standing owner instruction of 2026-12-22, the agent commits and pushes autonomously; critical operations (deploying to production, destructive Git operations, changing confirmed requirements) still require the owner's decision — see `AGENTS.md`, section 7.
 
 Waiting for the owner:
 
-- choice of the visual concept (needed before any UI work; see `docs/DESIGN.md`);
-- answers to open questions in `docs/REQUIREMENTS.md`, "Open questions".
+- answers to open questions in `docs/REQUIREMENTS.md`, "Open questions" (hosting, form mechanism, reviews, copy edits).
 
 ## Commands
 
