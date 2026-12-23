@@ -69,6 +69,20 @@ test('mobile menu opens with collapsed submenus', async ({ page }) => {
   await expect(submenu).toBeVisible();
 });
 
+test('desktop dropdowns are closed by default and open on hover only', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html');
+  await expect(page.locator('.dropdown').first()).toBeHidden();
+  await expect(page.locator('.dropdown').nth(1)).toBeHidden();
+
+  await page.hover('.has-dropdown >> nth=0');
+  await expect(page.locator('.dropdown').first()).toBeVisible();
+  await expect(page.locator('.dropdown').nth(1)).toBeHidden();
+
+  await page.mouse.move(700, 500);
+  await expect(page.locator('.dropdown').first()).toBeHidden();
+});
+
 test('contacts page lists email, Telegram and phone from the single data source', async ({
   page,
 }) => {
