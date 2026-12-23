@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import photo from '../assets/img/indidvidual.jpg';
+---
+
+<Page title="Индивидуальная психотерапия">
+  <article class="page">
+    <div class="page-grid">
+      <div class="page-text">
+        <h1>Индивидуальная психотерапия</h1>
+        <p>
+          Это длительная работа с психологом на постоянной основе. Чаще всего встречи бывают раз в
+          неделю.
+        </p>
+        <p>
+          На первых встречах психолог и клиент совместно определяют цели терапии, заключают контракт
+          и дальше работают в выбранном направлении.
+        </p>
+        <p>
+          Это глубокий и осмысленный процесс, в котором мы вместе исследуем то, что скрыто за
+          внешними проблемами: повторяющиеся жизненные сценарии, неосознанные убеждения, болезненные
+          переживания из прошлого, внутренние конфликты, страхи и многое другое.
+        </p>
+        <p>Наша цель — не временное облегчение, а устойчивые изменения.</p>
+
+        <h2>Как проходит длительная психотерапия:</h2>
+        <ol class="steps-list">
+          <li>
+            <strong>Установление доверительных отношений</strong> — создание безопасного
+            пространства, в котором можно быть собой.
+          </li>
+          <li>
+            <strong>Исследование запроса.</strong> Мы не ограничиваемся симптомами, а стараемся
+            понять, что лежит в их основе.
+          </li>
+          <li>
+            <strong>Осознание и проработка.</strong> Вы начинаете замечать свои привычные реакции,
+            паттерны поведения и эмоциональные схемы.
+          </li>
+        </ol>
+
+        <a href="/form.html" class="button">
+          Записаться
+        </a>
+      </div>
+      <div class="page-photo">
+        <Image
+          src={photo}
+          alt="Индивидуальная психотерапия"
+          class="photo"
+          widths={[480, 720]}
+          sizes="(min-width: 900px) 38vw, 90vw"
+        />
+      </div>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .page-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .page-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .page-photo .photo {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+    counter-reset: step;
+  }
+
+  .steps-list li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 52px;
+  }
+
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-amber);
+    color: var(--color-ink);
+    font-weight: 700;
+    border-radius: 12px 12px 12px 3px;
+  }
+</style>

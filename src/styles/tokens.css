@@ -1,0 +1,60 @@
+/* Design tokens — concept 3 «Живая лаборатория».
+   Source of truth: docs/DESIGN.md. Pages never introduce their own values. */
+
+:root {
+  /* Colors */
+  --color-paper: #f4eee2;
+  --color-ink: #16302b;
+  --color-ink-2: #1e3a34;
+  --color-card: #ffffff;
+  --color-sand: #ede4d3;
+  --color-text: #232a27;
+  --color-text-soft: #6e6656;
+  --color-text-dark: #f4eee2;
+  --color-text-dark-soft: #b9c4bc;
+  --color-amber: #e8a33d;
+  --color-amber-deep: #ce8b27;
+  --color-terracotta: #c4552f;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', Arial, sans-serif;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-small: 12px;
+  --radius-button: 12px;
+  --radius-arch: 999px 999px 16px 16px;
+
+  /* Borders */
+  --border-accent: 2px solid var(--color-amber);
+  --border-hairline: 1px solid var(--color-sand);
+
+  /* Shadows (warm, on light surfaces only) */
+  --shadow-warm: 0 12px 32px rgba(206, 139, 39, 0.18);
+  --shadow-warm-lg: 0 20px 48px rgba(206, 139, 39, 0.24);
+
+  /* Spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  /* Layout */
+  --container: 1120px;
+  --container-padding: 24px;
+
+  /* Motion */
+  --motion-reveal: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 48px;
+  }
+}

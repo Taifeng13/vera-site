@@ -1,0 +1,363 @@
+---
+import { mainNav, site } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  currentPath === href || (href !== '/index.html' && currentPath.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/index.html" class="brand" aria-label="Вера Сенкевич — на главную">
+      <span class="brand-name">Вера Сенкевич</span>
+      <span class="brand-sub">психолог · коуч</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Основная навигация">
+      <ul>
+        {mainNav.map((item) => (
+          <li class:list={[{ 'has-dropdown': item.children }]}>
+            {item.children ? (
+              <>
+                <button
+                  type="button"
+                  class="nav-link nav-toggle"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                >
+                  {item.label}
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" fill="none">
+                    <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </button>
+                <ul class="dropdown">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class:list={['dropdown-link', { active: isActive(child.href) }]}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : item.href ? (
+              <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]}>
+                {item.label}
+              </a>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/form.html" class="header-cta">
+      Записаться
+    </a>
+
+    <button
+      type="button"
+      class="nav-burger"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Открыть меню"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+        <path
+          d="M3 6h18M3 12h18M3 18h18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Мобильная навигация">
+      <ul>
+        {mainNav.map((item) => (
+          <li class:list={[{ 'has-submenu': item.children }]}>
+            {item.children ? (
+              <>
+                <button type="button" class="mobile-link mobile-toggle" aria-expanded="false">
+                  {item.label}
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" fill="none">
+                    <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </button>
+                <ul class="mobile-submenu">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href} class="mobile-link mobile-sublink">
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={item.href} class="mobile-link">
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href="/form.html" class="button mobile-cta">
+        Записаться
+      </a>
+      <a href={site.telegram} class="mobile-telegram" target="_blank" rel="noopener">
+        Написать в Telegram
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-ink);
+    color: var(--color-text-dark);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 14px var(--container-padding);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+    margin-right: auto;
+  }
+
+  .brand:hover {
+    color: var(--color-text-dark);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--color-text-dark-soft);
+    letter-spacing: 0.06em;
+  }
+
+  .nav-desktop ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .nav-desktop li {
+    position: relative;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 8px 4px;
+    font: inherit;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--color-amber);
+  }
+
+  .nav-link.active {
+    border-bottom-color: var(--color-amber);
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: var(--color-ink-2);
+    border-radius: var(--radius-small);
+    padding: var(--space-1);
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: var(--shadow-warm-lg);
+  }
+
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown {
+    display: flex;
+  }
+
+  .dropdown-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .dropdown-link:hover,
+  .dropdown-link.active {
+    background: var(--color-ink);
+    color: var(--color-amber);
+  }
+
+  .header-cta {
+    background: var(--color-amber);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: var(--radius-button);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 200ms ease;
+  }
+
+  .header-cta:hover {
+    background: var(--color-amber-deep);
+    color: var(--color-ink);
+  }
+
+  .nav-burger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    background: var(--color-ink);
+    border-top: 1px solid var(--color-ink-2);
+  }
+
+  .mobile-menu nav {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-2) var(--container-padding) var(--space-3);
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 4px;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .mobile-menu .mobile-submenu {
+    display: none;
+    padding-left: var(--space-2);
+    border-left: 2px solid var(--color-amber);
+    margin: 0 0 var(--space-2) var(--space-1);
+  }
+
+  .mobile-menu .mobile-submenu.open {
+    display: block;
+  }
+
+  .mobile-sublink {
+    font-size: 16px;
+    color: var(--color-text-dark-soft);
+  }
+
+  .mobile-cta {
+    margin-top: var(--space-3);
+    text-align: center;
+  }
+
+  .mobile-telegram {
+    display: block;
+    margin-top: var(--space-2);
+    text-align: center;
+    color: var(--color-terracotta);
+    text-decoration-color: var(--color-amber);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1023px) {
+    .nav-desktop,
+    .header-cta {
+      display: none;
+    }
+    .nav-burger {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-burger,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector('.nav-burger');
+  const menu = document.getElementById('mobile-menu');
+  if (burger && menu) {
+    burger.addEventListener('click', () => {
+      const open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!open));
+      burger.setAttribute('aria-label', open ? 'Открыть меню' : 'Закрыть меню');
+      menu.hidden = open;
+    });
+  }
+  document.querySelectorAll('.mobile-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const submenu = toggle.nextElementSibling;
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      if (submenu) submenu.classList.toggle('open', !open);
+    });
+  });
+</script>

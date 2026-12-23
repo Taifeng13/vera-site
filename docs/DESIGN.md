@@ -20,20 +20,20 @@ All values are CSS custom properties in `src/styles/tokens.css`. The values belo
 
 ### Colors
 
-| Role                        | Token                | Value     | Use                                                            |
-| --------------------------- | -------------------- | --------- | -------------------------------------------------------------- |
-| Paper background            | `--color-paper`      | `#F4EEE2` | Main page background                                           |
-| Dark panel                  | `--color-ink`        | `#16302B` | Header band, dark sections, footer                             |
-| Dark panel secondary        | `--color-ink-2`      | `#1E3A34` | Slightly lighter dark surface (cards on dark)                  |
-| Card on paper               | `--color-card`       | `#FFFFFF` | Cards on light background                                      |
-| Card on paper alt           | `--color-sand`       | `#EDE4D3` | Subtle warm surface, dividers on paper                         |
-| Text on paper (primary)     | `--color-text`       | `#232A27` | Body text on light background                                  |
-| Text on paper (secondary)   | `--color-text-soft`  | `#6E6656` | Secondary text, captions on light                              |
-| Text on dark (primary)      | `--color-text-dark`  | `#F4EEE2` | Body text on dark panels                                       |
-| Text on dark (secondary)    | `--color-text-dark-soft` | `#B9C4BC` | Secondary text on dark                                         |
-| Accent amber                | `--color-amber`      | `#E8A33D` | Primary buttons, key words, hand-drawn marks, active states    |
-| Accent amber (hover)        | `--color-amber-deep` | `#CE8B27` | Hover/active shade of amber                                    |
-| Brand terracotta            | `--color-terracotta` | `#C4552F` | Rare brand link: links on dark, one accent per section at most |
+| Role                      | Token                    | Value     | Use                                                            |
+| ------------------------- | ------------------------ | --------- | -------------------------------------------------------------- |
+| Paper background          | `--color-paper`          | `#F4EEE2` | Main page background                                           |
+| Dark panel                | `--color-ink`            | `#16302B` | Header band, dark sections, footer                             |
+| Dark panel secondary      | `--color-ink-2`          | `#1E3A34` | Slightly lighter dark surface (cards on dark)                  |
+| Card on paper             | `--color-card`           | `#FFFFFF` | Cards on light background                                      |
+| Card on paper alt         | `--color-sand`           | `#EDE4D3` | Subtle warm surface, dividers on paper                         |
+| Text on paper (primary)   | `--color-text`           | `#232A27` | Body text on light background                                  |
+| Text on paper (secondary) | `--color-text-soft`      | `#6E6656` | Secondary text, captions on light                              |
+| Text on dark (primary)    | `--color-text-dark`      | `#F4EEE2` | Body text on dark panels                                       |
+| Text on dark (secondary)  | `--color-text-dark-soft` | `#B9C4BC` | Secondary text on dark                                         |
+| Accent amber              | `--color-amber`          | `#E8A33D` | Primary buttons, key words, hand-drawn marks, active states    |
+| Accent amber (hover)      | `--color-amber-deep`     | `#CE8B27` | Hover/active shade of amber                                    |
+| Brand terracotta          | `--color-terracotta`     | `#C4552F` | Rare brand link: links on dark, one accent per section at most |
 
 Color rules:
 

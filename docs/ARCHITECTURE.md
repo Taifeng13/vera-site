@@ -4,7 +4,7 @@
 
 Static multi-page site built with **Astro + TypeScript**, styled with plain CSS from design tokens, deployed as static files to the existing hosting of senkpsy.ru (hosting to be confirmed). This mirrors the proven setup of the Live Sweets project (`C:\Users\Leonid\Projects\live-sweets`): the owner already benefits from its workflow, and the agent maintains both projects with one toolchain.
 
-Status: **decided in principle; no code yet.** Tooling is installed and verified only when the first code task begins.
+Status: **implemented 2026-12-23.** Tooling installed and verified; the full site (12 pages + mind-lab redirect) builds and passes the automated checks.
 
 ## Why this fits the confirmed requirements
 
@@ -26,34 +26,31 @@ Status: **decided in principle; no code yet.** Tooling is installed and verified
 
 ## Technologies
 
-| Layer         | Choice                          | Status      |
-| ------------- | ------------------------------- | ----------- |
-| Framework     | Astro (static, zero-JS default) | planned     |
-| Language      | TypeScript, strict              | planned     |
-| Styling       | Plain CSS with tokens (`src/styles/tokens.css`), no CSS framework | planned |
-| Fonts         | Self-hosted or Google Fonts, per approved concept (`docs/DESIGN.md`) | pending concept choice |
-| Images        | Astro image pipeline            | planned     |
-| Formatting    | Prettier                        | planned     |
-| Linting       | ESLint                          | planned     |
-| Unit tests    | Vitest                          | planned     |
-| Browser/a11y tests | Playwright + axe           | planned     |
+| Layer              | Choice                                                                                    | Status      |
+| ------------------ | ----------------------------------------------------------------------------------------- | ----------- |
+| Framework          | Astro (static, zero-JS default)                                                           | implemented |
+| Language           | TypeScript, strict                                                                        | implemented |
+| Styling            | Plain CSS with tokens (`src/styles/tokens.css`), no CSS framework                         | implemented |
+| Fonts              | Playfair Display + Manrope via `astro:fonts` (fontsource, Cyrillic subsets, display swap) | implemented |
+| Images             | Astro image pipeline (`astro:assets`)                                                     | implemented |
+| Formatting         | Prettier (+ prettier-plugin-astro)                                                        | implemented |
+| Linting            | ESLint (js + ts + astro configs)                                                          | implemented |
+| Unit tests         | Vitest (`tests/unit`)                                                                     | implemented |
+| Browser/a11y tests | Playwright + axe (`tests/e2e`)                                                            | implemented |
 
 ## Code organization
 
-Planned, following the Live Sweets structure (to be detailed when the first code lands):
-
-- `src/data/site.ts` — single source of facts: name, professions, contacts, messenger links; never hard-coded in pages.
-- `src/content/` — page content (from the current site) validated by content schemas.
-- `src/components/` — header, footer, navigation, buttons; render only.
-- `src/layouts/` — base layout.
-- `src/lib/` — business rules as plain functions (e.g. messenger URLs, form handling).
-- `src/styles/tokens.css` — all colors, fonts, radii, spacing, motion; follows `docs/DESIGN.md`.
+- `src/data/site.ts` — single source of facts: name, professions, contacts, messenger links, navigation, footer links, form services; never hard-coded in pages.
+- `src/components/` — `Header.astro` (desktop dropdowns + mobile menu), `Footer.astro`; render only.
+- `src/layouts/` — `Base.astro` (document shell), `Page.astro` (header + footer + scroll-reveal script).
+- `src/pages/` — one file per page; page copy lives in the page files (each page is unique prose; there is no catalog-like data to model).
+- `src/styles/tokens.css` — all colors, fonts, radii, spacing, motion; follows `docs/DESIGN.md`. `global.css` holds base styles and shared classes.
+- There is no business-logic module yet; the only client scripts are the mobile menu, the scroll reveal and the form's group-field toggle. When shared logic appears (e.g. a messenger URL builder), it goes to `src/lib/` with unit tests.
 
 ## Key behaviours
 
-- Navigation with dropdown sections (Психотерапия, Мероприятия) on desktop; accessible mobile menu; keyboard and Esc handling.
-- «Записаться» leads to the application form; Telegram links open chats. Mechanism of the current form to be confirmed before implementation (open question 3).
-- Core reading and contact actions work without JavaScript.
+- Navigation with dropdown sections (Психотерапия, Мероприятия) on desktop; accessible mobile menu (burger, expandable submenus); focus visible.
+- «Записаться» leads to the application form, which posts to Formspree (owner-confirmed mechanism, open question 3 resolved); Telegram links open chats. Core reading and contact actions work without JavaScript.
 
 ## Hosting and deployment (conditional)
 
@@ -69,18 +66,17 @@ Planned, following the Live Sweets structure (to be detailed when the first code
 
 ## Testing
 
-### Tools (planned)
+### Tools (set up 2026-12-23)
 
-Same toolchain as Live Sweets, set up with the first code: Prettier, ESLint, `astro check` (types + templates), Vitest for unit tests of business logic, Playwright + axe for browser and accessibility tests against the production build. Commands go into `README.md` once set up and verified.
+Prettier, ESLint, `astro check` (types + templates), Vitest (unit tests of the site data invariants), Playwright + axe (browser and accessibility tests against the production build). Commands are in `README.md` and were run and verified.
 
-### Priority scenarios
+### Coverage of the priority scenarios
 
-1. Every page builds and renders its current content (content schema validation).
-2. Navigation works on desktop and from 360 px, including dropdowns and the mobile menu (keyboard, Esc, focus visible).
-3. «Записаться» path: from any page to the form; form validation; submission mechanism per the owner's answer.
-4. Contact links (Telegram) are correct everywhere (single data source rendered).
-5. Accessibility: axe clean on all pages; WCAG AA contrast of the approved concept's palette (to be verified, not assumed).
-6. Old URLs keep working after the redesign (redirect checks).
+1. Every page builds and renders (build) — plus a per-page render test (13 pages).
+2. Accessibility: an axe scan on every page (WCAG AA), desktop and mobile projects.
+3. «Записаться» path: header CTA and footer Telegram link point to the right targets; the form's group field toggles for group formats.
+4. Contact facts (email, Telegram, phone) render from the single data source.
+5. Old URLs: `mind-lab.html` serves a redirect page to home.
 
 ## Deferred decisions
 

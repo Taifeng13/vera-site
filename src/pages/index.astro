@@ -1,0 +1,337 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import cover from '../assets/img/cover.jpg';
+---
+
+<Page title="Вера Сенкевич">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        Вера
+        <br />
+        Сенкевич
+      </h1>
+      <svg class="squiggle" viewBox="0 0 220 14" fill="none" aria-hidden="true">
+        <path
+          d="M3 9 C 40 3, 80 12, 120 7 S 190 4, 217 8"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+        <path
+          d="M40 12 C 90 8, 150 13, 205 10"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.6"
+        ></path>
+      </svg>
+      <p class="hero-sub">
+        Психолог, Коуч,
+        <br />
+        Бизнес-тренер,
+        <br />
+        Фасилитатор
+      </p>
+      <div class="hero-cta">
+        <a href="/form.html" class="button">
+          Записаться
+        </a>
+        <svg class="cta-arrow" viewBox="0 0 60 44" fill="none" aria-hidden="true">
+          <path
+            d="M6 6 C 26 30, 40 34, 52 28 M 44 22 L 53 28 L 45 35"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <Image
+        src={cover}
+        alt="Кабинет психолога: кресло у окна с зеленью за окном"
+        class="photo photo--arch"
+        widths={[420, 640, 900]}
+        sizes="(min-width: 768px) 44vw, 90vw"
+      />
+      <svg class="hero-doodle" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path
+          d="M12 60 C 20 30, 45 18, 66 26 M 58 18 L 67 27 L 55 33"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </div>
+  </section>
+
+  <div class="torn" aria-hidden="true">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path
+        d="M0 34 L48 26 L96 38 L160 24 L232 40 L300 28 L380 42 L460 26 L540 38 L620 22 L700 36 L780 26 L860 40 L940 24 L1020 38 L1100 26 L1180 40 L1260 24 L1340 36 L1440 28 L1440 60 L0 60 Z"
+        fill="var(--color-ink)"
+      ></path>
+    </svg>
+  </div>
+  <section class="ink-strip" aria-label="Групповая работа">
+    <svg class="group-figures" viewBox="0 0 260 60" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="30" cy="18" r="7"></circle>
+        <path d="M20 52 C 20 36, 40 36, 40 52"></path>
+        <circle cx="75" cy="14" r="7"></circle>
+        <path d="M65 52 C 65 34, 85 34, 85 52"></path>
+        <circle cx="120" cy="20" r="7"></circle>
+        <path d="M110 52 C 110 38, 130 38, 130 52"></path>
+        <circle cx="165" cy="13" r="7"></circle>
+        <path d="M155 52 C 155 33, 175 33, 175 52"></path>
+        <circle cx="210" cy="19" r="7"></circle>
+        <path d="M200 52 C 200 37, 220 37, 220 52"></path>
+      </g>
+    </svg>
+  </section>
+
+  <div class="after-strip">
+    <section class="section education" id="education">
+      <div class="education-text">
+        <h2>Образование</h2>
+        <ul class="dot-list">
+          <li>МПГУ им. Ленина, Психолого-педагогический факультет</li>
+          <li>ИПКиРТ, специализация «Психодраматерапевт, групповой терапевт, социометрист»</li>
+          <li>ИПКиРТ, специализация «Бизнес-тренер»</li>
+          <li>Академия доказательной психологии, ДПДГ (EMDR)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section methods" id="methods">
+      <h2>Методы</h2>
+      <ul class="method-list">
+        <li>
+          <a href="/how-i-work.html#psyhdrama">Психодрама</a>
+        </li>
+        <li>
+          <a href="/how-i-work.html#soc-dr">Социодрама</a>
+        </li>
+        <li>
+          <a href="/how-i-work.html#emdr">EMDR (ДПДГ)</a>
+        </li>
+        <li>
+          <a href="/how-i-work.html#kpt">Элементы КПТ</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section topics" id="topics">
+      <h2>Любимые темы</h2>
+      <ul class="check-list">
+        <li>Созависимые отношения</li>
+        <li>Противостояние манипуляциям</li>
+        <li>Сценарии будущего</li>
+        <li>Трансформация ограничивающих установок</li>
+        <li>Путь к цели</li>
+        <li>
+          Работа с клиентам с диагностированными психическими заболеваниями (ПРЛ, БАР, ОКР, ПТСР)
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="section section--ink full-bleed" id="formats">
+    <h2>Форматы</h2>
+    <ul class="check-list">
+      <li>Индивидуальные психологические консультации (онлайн / очно)</li>
+      <li>Индивидуальный коучинг (онлайн / очно)</li>
+      <li>Клиентские группы (очно)</li>
+      <li>Мастерские (очно)</li>
+      <li>Групповой коучинг (очно)</li>
+      <li>Тренинги (онлайн / очно)</li>
+      <li>
+        Индивидуальная разработка корпоративных, частных, персональных и выездных и Playback
+        мероприятий под Ваш запрос
+      </li>
+    </ul>
+  </section>
+
+  <div class="after-strip">
+    <section class="section tools" id="tools">
+      <h2>Инструменты работы</h2>
+      <ul class="check-list">
+        <li>Проективные методики</li>
+        <li>Социометрия</li>
+        <li>Работа с метафорой</li>
+        <li>Метафорические карты</li>
+        <li>Коучинговые инструменты</li>
+      </ul>
+    </section>
+
+    <section class="section section--ink interests" id="interests">
+      <h2>Профессиональные интересы</h2>
+      <p>Работаю со взрослыми людьми любого возраста (от 19 лет) и пола.</p>
+      <p>
+        <strong>В каких вопросах помогаю разобраться:</strong>
+      </p>
+      <ul class="check-list">
+        <li>Найти и реанимировать своё истинное «Я»</li>
+        <li>Сформулировать свои уникальные ценности, смыслы и цели жизни</li>
+        <li>Обнаружить дисфункциональные модели поведения и заменить их на эффективные</li>
+        <li>Справиться со сложным периодом жизни</li>
+        <li>Найти внутренний ресурс и опору</li>
+        <li>Путь к цели</li>
+        <li>И многое другое</li>
+      </ul>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    padding-top: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .hero-title {
+    margin-bottom: var(--space-1);
+  }
+
+  .hero-sub {
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: var(--space-3) 0 var(--space-4);
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .cta-arrow {
+    width: 56px;
+    height: 42px;
+    color: var(--color-amber);
+  }
+
+  .hero-photo {
+    position: relative;
+  }
+
+  .hero-photo .photo {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .hero-doodle {
+    position: absolute;
+    top: -18px;
+    right: -10px;
+    width: 72px;
+    height: 72px;
+    color: var(--color-amber);
+    transform: rotate(10deg);
+  }
+
+  /* Torn paper edge into the dark strip */
+  .torn {
+    margin: var(--space-6) calc(-1 * var(--container-padding)) 0;
+  }
+
+  .torn svg {
+    display: block;
+    width: 100%;
+    height: 42px;
+  }
+
+  .ink-strip {
+    background: var(--color-ink);
+    margin: 0 calc(-1 * var(--container-padding));
+    padding: var(--space-4) var(--container-padding) var(--space-5);
+    display: flex;
+    justify-content: center;
+  }
+
+  .group-figures {
+    width: 260px;
+    max-width: 70%;
+    color: var(--color-amber);
+    opacity: 0.9;
+  }
+
+  .after-strip {
+    padding-top: var(--space-6);
+  }
+
+  /* Education */
+  .education {
+    max-width: 760px;
+  }
+
+  /* Methods as link chips */
+  .method-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-2);
+  }
+
+  .method-list a {
+    display: block;
+    background: var(--color-card);
+    border-radius: var(--radius-small);
+    padding: var(--space-2) var(--space-3);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-warm);
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .method-list a:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-warm-lg);
+    color: var(--color-amber-deep);
+  }
+
+  /* Full-bleed dark section between paper sections */
+  .full-bleed {
+    margin-left: calc(-1 * var(--container-padding));
+    margin-right: calc(-1 * var(--container-padding));
+    border-radius: 0;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+  }
+
+  .section--ink .check-list li::before {
+    background: var(--color-amber);
+  }
+
+  @media (max-width: 767px) {
+    .torn {
+      margin-top: var(--space-5);
+    }
+    .hero-doodle {
+      display: none;
+    }
+    .after-strip {
+      padding-top: var(--space-5);
+    }
+  }
+</style>

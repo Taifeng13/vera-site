@@ -1,0 +1,134 @@
+---
+import Page from '../layouts/Page.astro';
+import { formServices } from '../data/site';
+---
+
+<Page title="Запись на консультацию">
+  <article class="page">
+    <div class="form-card">
+      <h1>Запись на консультацию</h1>
+      <form id="record-form" action="https://formspree.io/f/xgoppdng" method="POST">
+        <div class="field">
+          <label for="field-name">Ваше имя</label>
+          <input type="text" id="field-name" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="field-phone">Номер телефона</label>
+          <input
+            type="tel"
+            id="field-phone"
+            name="phone"
+            placeholder="+7 (___) ___-__-__"
+            required
+            autocomplete="tel"
+          />
+        </div>
+        <div class="field">
+          <label for="field-email">E-mail</label>
+          <input type="email" id="field-email" name="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="field-service">Выберите услугу</label>
+          <select id="field-service" name="service" required>
+            <option value="">— Выберите услугу —</option>
+            {formServices.map((s) => (
+              <option value={s.value}>{s.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field" id="group-name-field">
+          <label for="field-group-name">Название группы / мероприятия</label>
+          <input
+            type="text"
+            id="field-group-name"
+            name="group_name"
+            placeholder="Название вашей группы или мероприятия"
+          />
+        </div>
+        <button type="submit" class="button submit">
+          Оставить заявку
+        </button>
+      </form>
+    </div>
+  </article>
+</Page>
+
+<script>
+  // Shows the "group name" field for group formats; hidden by default.
+  // Without JavaScript the field stays visible and the form works fully.
+  const GROUP_SERVICES = ['group', 'masterclass', 'online', 'training'];
+  const serviceSelect = document.getElementById('field-service') as HTMLSelectElement | null;
+  const groupField = document.getElementById('group-name-field');
+  if (serviceSelect && groupField) {
+    groupField.hidden = true;
+    serviceSelect.addEventListener('change', () => {
+      groupField.hidden = !GROUP_SERVICES.includes(serviceSelect.value);
+    });
+  }
+</script>
+
+<style>
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: var(--space-4);
+  }
+
+  .form-card {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-warm);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  @media (max-width: 767px) {
+    .form-card {
+      padding: var(--space-4) var(--space-3);
+    }
+  }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    text-align: center;
+    margin-bottom: var(--space-5);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 14px 18px;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-paper);
+    border: 1px solid var(--color-sand);
+    border-radius: var(--radius-small);
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-amber);
+    box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.35);
+  }
+
+  .submit {
+    width: 100%;
+    font-size: 18px;
+    padding: 16px 32px;
+  }
+</style>

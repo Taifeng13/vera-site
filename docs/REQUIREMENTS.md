@@ -17,11 +17,11 @@ If sources conflict, the owner decides; until then the conflict stays in "Open q
 
 All materials are in Russian, outside this repository:
 
-| Location                                                              | Content                                                                                       |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `C:\Users\Leonid\Documents\Сайт Веры\`                                | Working folder of the redesign: concept documents, prompts, evaluations, comparison table PDF |
-| `C:\Users\Leonid\Documents\Сайт Веры\Hero\`                           | GPT-image hero generations v1 (3 images) and the v1 evaluation                                |
-| https://www.senkpsy.ru                                                | Current live site; primary source of copy, page inventory and structure                       |
+| Location                                    | Content                                                                                       |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `C:\Users\Leonid\Documents\Сайт Веры\`      | Working folder of the redesign: concept documents, prompts, evaluations, comparison table PDF |
+| `C:\Users\Leonid\Documents\Сайт Веры\Hero\` | GPT-image hero generations v1 (3 images) and the v1 evaluation                                |
+| https://www.senkpsy.ru                      | Current live site; primary source of copy, page inventory and structure                       |
 
 Key files in the working folder: `Концепция 1 — Тёплая мастерская.md`, `Концепция 2 — Тихая опора.md`, `Концепция 3 — Живая лаборатория.md`, `Сравнительная таблица концепций.md` (+ `.pdf`), `Промпт GPT-image v2 — Концепция N.md`, `Промпт для генерации трех концепций.docx`, `Промпт для визуала.docx`.
 
@@ -85,8 +85,10 @@ None confirmed. A blog inside «Лаборатория мыслей» is plausib
 
 1. ~~Visual concept~~ — resolved 2026-12-23: **concept 3 «Живая лаборатория» approved by the owner** (see `docs/DESIGN.md`).
 2. **Hosting and deployment**: where is senkpsy.ru hosted, and who has deployment access? Needed before launch; does not block development.
-3. **Application form**: how does the current `form.html` submit (service, email, Telegram)? Must be reproduced or replaced with an explicit owner decision.
+3. ~~Application form~~ — resolved 2026-12-23: the form posts to Formspree (`https://formspree.io/f/xgoppdng`, as on the current site) with the fields name, phone, email, service, group name (group name is shown for group formats via JavaScript; the form works without JavaScript).
 4. **Reviews page**: are the current reviews up to date and approved for republication?
 5. **Voice and text edits**: does the owner want any copy edits during the redesign, or strictly 1:1?
 6. ~~Git remote~~ — resolved 2026-12-22: `origin` = https://github.com/Taifeng13/vera-site.git.
-7. **Git author identity**: the owner's name and email for repository-local Git author settings — needed for the first commit.
+7. **Git author identity**: resolved 2026-12-22 (Леонид Егоров, taifeng13@gmail.com).
+8. **Portrait photo**: the only portrait (blue dress with a scarf) must not be used (owner instruction 2026-12-23). A new portrait of Vera is needed for the hero; until then the hero uses the office interior photo (`cover.jpg`).
+9. **Presentation link**: on `individual-development` the "ссылка на презентацию" is a stub (`#`) on the current site — needs a real URL from the owner.

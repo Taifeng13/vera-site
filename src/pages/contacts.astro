@@ -1,0 +1,85 @@
+---
+import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+---
+
+<Page title="Контакты">
+  <article class="page">
+    <h1>Контакты</h1>
+    <ul class="contacts-grid">
+      <li class="contact-card">
+        <span class="contact-label">Email</span>
+        <a class="contact-value" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+      </li>
+      <li class="contact-card">
+        <span class="contact-label">Telegram</span>
+        <a class="contact-value" href={site.telegram} target="_blank" rel="noopener">
+          @Vera_Senkevich
+        </a>
+      </li>
+      <li class="contact-card">
+        <span class="contact-label">Телефон</span>
+        <a class="contact-value" href={site.phoneHref}>
+          {site.phone}
+        </a>
+      </li>
+    </ul>
+  </article>
+</Page>
+
+<style>
+  .page {
+    padding-top: var(--space-4);
+  }
+
+  .contacts-grid {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-5) 0 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 720px) {
+    .contacts-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .contact-card {
+    background: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-warm);
+    padding: var(--space-5) var(--space-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+    transition: transform 200ms ease;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .contact-label {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .contact-value {
+    color: var(--color-terracotta);
+    text-decoration-color: var(--color-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+</style>

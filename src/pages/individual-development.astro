@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import photo from '../assets/img/india-qa.png';
+---
+
+<Page title="Индивидуальная разработка мероприятий">
+  <article class="page">
+    <h1>Индивидуальная разработка мероприятий</h1>
+    <p class="lead">
+      Создаю уникальные программы мероприятий с нуля — точно под ваши задачи и пожелания. Каждый
+      проект для меня — это индивидуальный подход и профессиональная реализация: использую весь
+      спектр методов и направлений, чтобы ваше событие получилось запоминающимся и эффективным.
+    </p>
+    <p>
+      Формат и наполнение всегда адаптирую под задачу — будь то деловое событие, образовательный
+      проект или неформальное мероприятие.
+    </p>
+
+    <div class="page-grid">
+      <section>
+        <h2>Результат, который вы получаете:</h2>
+        <ul class="check-list">
+          <li>программу, созданную специально для вас, а не шаблонное решение</li>
+          <li>чёткую структуру и продуманный сценарий</li>
+          <li>активности, которые вовлекают аудиторию и достигают поставленной цели</li>
+          <li>профессиональное сопровождение от идеи до реализации</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Используемые инструменты и методы</h2>
+        <p>
+          В своей практике я применяю проверенные методы и форматы — каждый подходит для решения
+          определённых задач.
+        </p>
+        <ul class="check-list">
+          <li>Психодрама</li>
+          <li>Когнитивно-поведенческая терапия (КПТ)</li>
+          <li>Социодрама</li>
+          <li>Групповой коучинг</li>
+          <li>Тренинги</li>
+          <li>Фасилитация</li>
+          <li>Playback-театр</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2>Пошаговый процесс:</h2>
+    <ol class="steps-list">
+      <li>
+        <h3>Шаг 1. Первичная консультация</h3>
+        <p>
+          Встречаемся, чтобы детально обсудить ваш запрос. На этом этапе мне важно понять контекст,
+          цель мероприятия, аудиторию, дополнительные пожелания и сроки.
+        </p>
+      </li>
+      <li>
+        <h3>Шаг 2. Разработка концепции</h3>
+        <p>
+          После консультации я создаю верхнеуровневую программу — или даже несколько вариантов на
+          выбор.
+        </p>
+      </li>
+      <li>
+        <h3>Шаг 3. Согласование и доработка</h3>
+        <p>Обсуждаем варианты, вносим корректировки, выбираем финальную концепцию.</p>
+      </li>
+      <li>
+        <h3>Шаг 4. Создание подробного сценария</h3>
+        <p>
+          Разрабатываю детальный сценарий со всеми активностями, таймингом, реквизитом и нюансами
+          проведения.
+        </p>
+      </li>
+      <li>
+        <h3>Шаг 5. Реализация</h3>
+        <p>
+          Обеспечиваю профессиональное сопровождение на всех этапах — от подготовки до финального
+          аккорда.
+        </p>
+      </li>
+    </ol>
+
+    <h2>Количество участников:</h2>
+    <ul class="check-list">
+      <li>
+        Небольшие группы (1–15 участников): психологические и творческие мастерские, тренинги,
+        групповой коучинг, камерные встречи
+      </li>
+      <li>
+        Крупные события (более 15 участников): корпоративные форумы, стратегические сессии,
+        обучающие интенсивы
+      </li>
+    </ul>
+
+    <p>
+      Тут вы можете посмотреть уже разработанные и проведенные мероприятия —
+      <span class="link-like">ссылка на презентацию</span>.
+    </p>
+    <p>
+      Оставьте заявку, и мы назначим встречу для обсуждения вашего проекта. Обсудим детали, ваши
+      пожелания, определим сроки и начнём работу над программой.
+    </p>
+
+    <div class="cta-row">
+      <Image
+        src={photo}
+        alt="Индивидуальная разработка мероприятий"
+        class="photo"
+        widths={[480, 720]}
+        sizes="(min-width: 900px) 420px, 90vw"
+      />
+      <a href="/form.html" class="button">
+        Заказать
+      </a>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .lead {
+    font-size: 19px;
+  }
+
+  h2 {
+    margin-top: var(--space-5);
+  }
+
+  .page-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .page-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+
+  .steps-list > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 56px;
+  }
+
+  .steps-list > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-amber);
+    color: var(--color-ink);
+    font-weight: 700;
+    border-radius: 12px 12px 12px 3px;
+  }
+
+  .steps-list h3 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 var(--space-1);
+  }
+
+  .steps-list p {
+    margin: 0;
+  }
+
+  .link-like {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-decoration-color: var(--color-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .cta-row .photo {
+    max-width: 420px;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 2.6;
+  }
+</style>

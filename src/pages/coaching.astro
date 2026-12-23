@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import photo from '../assets/img/coaching.jpg';
+---
+
+<Page title="Коучинг">
+  <article class="page">
+    <h1>Коучинг</h1>
+    <p class="lead">
+      Коучинг — это индивидуальная краткосрочная работа, сфокусированная на решении конкретной
+      задачи или преодолении возникшего затруднения.
+    </p>
+    <p>
+      Это не терапия и не наставничество, а партнёрский процесс, направленный на раскрытие вашего
+      потенциала и достижение измеримых результатов в сжатые сроки.
+    </p>
+    <p>
+      Коучинг бывает индивидуальный и групповой. Подробнее о групповом коучинге можно прочитать в
+      разделе
+      <a href="/how-i-work.html#gr-coa">«Как я работаю»</a>.
+    </p>
+
+    <h2>Коуч сопровождает вас на каждом этапе:</h2>
+    <ol class="steps-list">
+      <li>
+        <strong>Прояснение цели.</strong> Вместе мы чётко формулируем, чего вы хотите достичь. Цель
+        должна быть конкретной, измеримой и значимой для вас.
+      </li>
+      <li>
+        <strong>Анализ ситуации.</strong> Вы смотрите на проблему с разных сторон, выявляете
+        ограничения и находите скрытые возможности.
+      </li>
+      <li>
+        <strong>Поиск ресурсов.</strong> Мы определяем ваши внутренние (опыт, навыки, ценности) и
+        внешние (люди, инструменты, информация) ресурсы.
+      </li>
+      <li>
+        <strong>Разработка стратегии.</strong> Вы создаёте пошаговый план действий, который
+        учитывает ваши реальные возможности и сроки.
+      </li>
+      <li>
+        <strong>Поддержка и фокус.</strong> Коуч помогает сохранять мотивацию, преодолевать
+        препятствия и корректировать план при необходимости.
+      </li>
+    </ol>
+
+    <div class="page-grid">
+      <section>
+        <h2>Что вы получаете:</h2>
+        <ul class="check-list">
+          <li>Ясность в отношении своей цели и путей её достижения</li>
+          <li>Понимание своих сильных сторон и точек роста</li>
+          <li>Чёткий, реалистичный план действий</li>
+          <li>Поддержку и accountability (ответственность перед коучем)</li>
+          <li>Измеримый прогресс за ограниченное количество сессий</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Коучинг подходит, когда вам нужно:</h2>
+        <ul class="check-list">
+          <li>Принять важное решение</li>
+          <li>Преодолеть профессиональный или личный застой</li>
+          <li>Поставить и достичь конкретную цель</li>
+          <li>Повысить эффективность в какой-либо сфере</li>
+          <li>Найти баланс между разными аспектами жизни</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="warning">
+      <h2>Когда точно не стоит выбирать коучинг?</h2>
+      <ul class="cross-list">
+        <li>Есть угроза жизни или здоровью → нужна экстренная помощь</li>
+        <li>Подтверждённый психиатрический диагноз → нужна терапия</li>
+        <li>Зависимость → нужна реабилитация</li>
+        <li>Нужен чёткий экспертный совет → обратитесь к специалисту</li>
+        <li>Проблема глубинная и травматическая → лучше подойдёт психотерапия</li>
+      </ul>
+    </section>
+
+    <div class="cta-row">
+      <Image
+        src={photo}
+        alt="Коучинг"
+        class="photo"
+        widths={[480, 720]}
+        sizes="(min-width: 900px) 420px, 90vw"
+      />
+      <a href="/form.html" class="button">
+        Записаться
+      </a>
+    </div>
+  </article>
+</Page>
+
+<style>
+  .lead {
+    font-size: 19px;
+  }
+
+  h2 {
+    margin-top: var(--space-4);
+  }
+
+  .page-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .page-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+    counter-reset: step;
+  }
+
+  .steps-list li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 52px;
+  }
+
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-amber);
+    color: var(--color-ink);
+    font-weight: 700;
+    border-radius: 12px 12px 12px 3px;
+  }
+
+  .warning {
+    background: var(--color-card);
+    border: var(--border-accent);
+    border-radius: var(--radius-card);
+    padding: var(--space-4);
+    margin: var(--space-5) 0;
+  }
+
+  .warning h2 {
+    margin-top: 0;
+  }
+
+  .cross-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cross-list li {
+    padding-left: 32px;
+    position: relative;
+  }
+
+  .cross-list li::before {
+    content: '×';
+    position: absolute;
+    left: 4px;
+    top: -2px;
+    color: var(--color-terracotta);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .cta-row .photo {
+    max-width: 420px;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 2.6;
+  }
+</style>

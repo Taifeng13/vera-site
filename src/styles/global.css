@@ -1,0 +1,270 @@
+/* Base styles — Website of Vera Senkevich, concept 3 «Живая лаборатория». */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-6) var(--container-padding);
+}
+
+@media (max-width: 767px) {
+  main {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  line-height: 1.1;
+  margin: 0 0 var(--space-3);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+h3 {
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-amber-deep);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* Accent word inside a display heading (max one per heading) */
+.accent-word {
+  font-style: italic;
+  color: var(--color-amber-deep);
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  background: var(--color-amber);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 17px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius-button);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.button:hover {
+  background: var(--color-amber-deep);
+  color: var(--color-ink);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-bottom: var(--space-7);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .section {
+    margin-bottom: var(--space-5);
+  }
+}
+
+.section--ink {
+  background: var(--color-ink);
+  color: var(--color-text-dark);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) var(--container-padding);
+}
+
+.section--ink h2,
+.section--ink h3 {
+  color: var(--color-text-dark);
+}
+
+.section--ink a {
+  color: var(--color-terracotta);
+  text-decoration-color: var(--color-amber);
+}
+
+/* ---------- Lists ---------- */
+
+.check-list,
+.dot-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.check-list li,
+.dot-list li {
+  padding-left: 32px;
+  position: relative;
+}
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  background: var(--color-amber);
+  border-radius: 6px 6px 6px 2px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.dot-list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-amber);
+  border-radius: 50% 50% 50% 2px;
+  transform: rotate(-8deg);
+}
+
+/* Hand-drawn amber underline (decorative, abstract line only) */
+.squiggle {
+  display: block;
+  width: 180px;
+  max-width: 60%;
+  height: 12px;
+  margin-top: var(--space-2);
+  color: var(--color-amber);
+}
+
+/* ---------- Media ---------- */
+
+.photo {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-warm);
+}
+
+.photo--arch {
+  border-radius: var(--radius-arch);
+}
+
+.photo--bordered {
+  border: var(--border-accent);
+}
+
+/* Highlighted quote / card */
+.pull-quote {
+  border: var(--border-accent);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  margin: var(--space-4) 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: italic;
+  background: var(--color-card);
+}
+
+/* ---------- Reveal on scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-reveal),
+    transform var(--motion-reveal);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .button:hover {
+    transform: none;
+  }
+}

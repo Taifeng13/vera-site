@@ -1,0 +1,25 @@
+---
+// «Лаборатория мыслей» is removed from the redesign by the owner's instruction
+// (2026-12-23) and reserved for a future section. This page keeps the old URL
+// alive: it redirects to the home page so existing links do not break.
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Лаборатория мыслей">
+  <meta http-equiv="refresh" content="0; url=/index.html" slot="head" />
+  <main class="redirect">
+    <p>Раздел «Лаборатория мыслей» появится здесь позже.</p>
+    <p>
+      <a href="/index.html">Перейти на главную страницу</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .redirect {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: var(--space-7) var(--container-padding);
+    text-align: center;
+  }
+</style>
