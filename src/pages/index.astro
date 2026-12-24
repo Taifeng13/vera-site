@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
-import cover from '../assets/img/cover.jpg';
+import portrait from '../assets/img/hero-portrait.webp';
+import cardWords from '../assets/img/hero-card-words.webp';
+import cardPath from '../assets/img/hero-card-path.webp';
+import cardPeople from '../assets/img/hero-card-people.webp';
+import groupCircle from '../assets/img/group-circle.webp';
 ---
 
 <Page title="Вера Сенкевич">
@@ -51,12 +55,15 @@ import cover from '../assets/img/cover.jpg';
     </div>
     <div class="hero-photo">
       <Image
-        src={cover}
-        alt="Кабинет психолога: кресло у окна с зеленью за окном"
+        src={portrait}
+        alt="Вера Сенкевич — психолог, коуч, бизнес-тренер, фасилитатор"
         class="photo photo--arch"
         widths={[420, 640, 900]}
-        sizes="(min-width: 768px) 44vw, 90vw"
+        sizes="(min-width: 768px) 36vw, 78vw"
       />
+      <Image src={cardWords} alt="" aria-hidden="true" class="hero-card card-words" />
+      <Image src={cardPath} alt="" aria-hidden="true" class="hero-card card-path" />
+      <Image src={cardPeople} alt="" aria-hidden="true" class="hero-card card-people" />
       <svg class="hero-doodle" viewBox="0 0 80 80" fill="none" aria-hidden="true">
         <path
           d="M12 60 C 20 30, 45 18, 66 26 M 58 18 L 67 27 L 55 33"
@@ -78,20 +85,14 @@ import cover from '../assets/img/cover.jpg';
     </svg>
   </div>
   <section class="ink-strip" aria-label="Групповая работа">
-    <svg class="group-figures" viewBox="0 0 260 60" fill="none" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <circle cx="30" cy="18" r="7"></circle>
-        <path d="M20 52 C 20 36, 40 36, 40 52"></path>
-        <circle cx="75" cy="14" r="7"></circle>
-        <path d="M65 52 C 65 34, 85 34, 85 52"></path>
-        <circle cx="120" cy="20" r="7"></circle>
-        <path d="M110 52 C 110 38, 130 38, 130 52"></path>
-        <circle cx="165" cy="13" r="7"></circle>
-        <path d="M155 52 C 155 33, 175 33, 175 52"></path>
-        <circle cx="210" cy="19" r="7"></circle>
-        <path d="M200 52 C 200 37, 220 37, 220 52"></path>
-      </g>
-    </svg>
+    <Image
+      src={groupCircle}
+      alt=""
+      aria-hidden="true"
+      class="group-figures"
+      widths={[320, 560, 840]}
+      sizes="(min-width: 768px) 420px, 78vw"
+    />
   </section>
 
   <div class="after-strip">
@@ -194,11 +195,12 @@ import cover from '../assets/img/cover.jpg';
     gap: var(--space-5);
     align-items: center;
     padding-top: var(--space-4);
+    overflow-x: clip;
   }
 
   @media (min-width: 768px) {
     .hero {
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: var(--space-6);
     }
   }
@@ -228,12 +230,53 @@ import cover from '../assets/img/cover.jpg';
 
   .hero-photo {
     position: relative;
+    max-width: 560px;
+    margin-inline: auto;
+    width: 100%;
   }
 
   .hero-photo .photo {
     width: 100%;
     object-fit: cover;
+    object-position: 50% 22%;
     aspect-ratio: 4 / 4.6;
+  }
+
+  .hero-card {
+    display: none;
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 14px 18px rgba(22, 48, 43, 0.28));
+  }
+
+  @media (min-width: 1024px) {
+    .hero-card {
+      display: block;
+    }
+
+    .card-words {
+      width: 52%;
+      top: -6%;
+      right: -18%;
+      transform: rotate(-5deg);
+      z-index: 1;
+    }
+
+    .card-path {
+      width: 56%;
+      top: 20%;
+      right: -20%;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+
+    .card-people {
+      width: 54%;
+      bottom: -8%;
+      right: -14%;
+      transform: rotate(-6deg);
+      z-index: 3;
+    }
   }
 
   .hero-doodle {
@@ -266,10 +309,10 @@ import cover from '../assets/img/cover.jpg';
   }
 
   .group-figures {
-    width: 260px;
-    max-width: 70%;
-    color: var(--color-amber);
-    opacity: 0.9;
+    width: 420px;
+    max-width: 78%;
+    height: auto;
+    opacity: 0.92;
   }
 
   .after-strip {
@@ -323,7 +366,7 @@ import cover from '../assets/img/cover.jpg';
     background: var(--color-amber);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .torn {
       margin-top: var(--space-5);
     }

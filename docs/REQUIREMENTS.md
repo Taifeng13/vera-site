@@ -90,5 +90,5 @@ None confirmed. A blog inside «Лаборатория мыслей» is plausib
 5. **Voice and text edits**: does the owner want any copy edits during the redesign, or strictly 1:1?
 6. ~~Git remote~~ — resolved 2026-12-22: `origin` = https://github.com/Taifeng13/vera-site.git.
 7. **Git author identity**: resolved 2026-12-22 (Леонид Егоров, taifeng13@gmail.com).
-8. **Portrait photo**: the only portrait (blue dress with a scarf) must not be used (owner instruction 2026-12-23). A new portrait of Vera is needed for the hero; until then the hero uses the office interior photo (`cover.jpg`).
+8. ~~Portrait photo~~ — resolved 2026-12-24: the owner provided a new portrait (`Вера.png`) and three torn-paper collage cards plus a group line drawing (folder `Hero`). Optimized WebP assets live in `src/assets/img/` (`hero-portrait.webp`, `hero-card-words.webp`, `hero-card-path.webp`, `hero-card-people.webp`, `group-circle.webp`); the one-off preparation script is `scripts/optimize-hero.mjs`. The office interior photo `cover.jpg` was removed.
 9. **Presentation link**: on `individual-development` the "ссылка на презентацию" is a stub (`#`) on the current site — needs a real URL from the owner.

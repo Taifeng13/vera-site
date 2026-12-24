@@ -67,9 +67,10 @@ Loaded from Google Fonts (display swap, Cyrillic subset):
 
 ### Photos
 
-- Real photos of Vera are the main asset (current `cover.jpg`, `Vera.jpeg` to be transferred from the old site).
+- Real photos of Vera are the main asset. The hero uses the owner-provided portrait (`src/assets/img/hero-portrait.webp`, arch crop).
 - Treatment: warm, slightly golden toning, gently lifted shadows — "evening workshop lamplight" but bright and readable; never dark or moody.
 - Crop: mostly rectangular; one arch portrait allowed per page as the accent.
+- The hero collage on the home page uses the owner-provided handmade paper cards (`hero-card-words.webp`, `hero-card-path.webp`, `hero-card-people.webp`) and the amber group line drawing (`group-circle.webp`, transparent background, sits on the dark strip). These are approved real assets, not mockups; the "hand-drawn marks are purely abstract" rule above applies to CSS/SVG accents, not to these provided images.
 - GPT-image hero generations are mockup material only; they are never published as photos of Vera.
 
 ## Implementation notes
